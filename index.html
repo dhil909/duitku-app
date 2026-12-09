@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="DuitKu — kelola pemasukan dan pengeluaran dengan lebih mudah.">
+  <title>DuitKu — Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><div class="eyebrow">PERSONAL FINANCE</div><h1>DuitKu<span>.</span></h1></div>
+      </div>
+      <button class="icon-btn" id="reminderBtn" aria-label="Atur pengingat" title="Pengingat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+      </button>
+    </header>
+
+    <section class="balance-card">
+      <div class="balance-top"><span class="balance-label">TOTAL SALDO</span><span class="balance-chip"><i></i> Ringkasan</span></div>
+      <div class="balance" id="balance">Rp0</div>
+      <div class="balance-foot">Pantau kondisi keuanganmu hari ini.</div>
+      <div class="balance-decoration decoration-one"></div><div class="balance-decoration decoration-two"></div>
+    </section>
+
+    <section class="wallet-section">
+      <div class="section-head wallet-section-head">
+        <div><div class="eyebrow">TEMPAT PENYIMPANAN</div><h2>Dompet saya</h2></div>
+        <button class="text-btn" id="manageWalletsBtn" type="button">Kelola <span>→</span></button>
+      </div>
+      <div id="walletCards" class="wallet-cards"></div>
+    </section>
+
+    <section class="summary" aria-label="Ringkasan pemasukan dan pengeluaran">
+      <article class="summary-card income">
+        <div class="summary-top"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span><span class="summary-trend">MASUK</span></div>
+        <div class="muted">Pemasukan</div><strong id="income">Rp0</strong>
+      </article>
+      <article class="summary-card expense">
+        <div class="summary-top"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14m6-6-6 6-6-6"/></svg></span><span class="summary-trend">KELUAR</span></div>
+        <div class="muted">Pengeluaran</div><strong id="expense">Rp0</strong>
+      </article>
+    </section>
+
+    <section class="feature-section">
+      <div class="section-head"><div><div class="eyebrow">TARGET KEUANGAN</div><h2>Tabungan saya</h2></div><button class="text-btn" id="addGoalBtn" type="button">+ Target</button></div>
+      <div id="goalCards" class="goal-cards"><div class="feature-empty">Buat target tabungan pertamamu.</div></div>
+    </section>
+    <section class="feature-section bills-section">
+      <div class="section-head"><div><div class="eyebrow">JADWAL KEUANGAN</div><h2>Tagihan rutin</h2></div><button class="text-btn" id="addBillBtn" type="button">+ Tagihan</button></div>
+      <div id="billCards" class="bill-cards"><div class="feature-empty">Belum ada tagihan tersimpan.</div></div>
+    </section>
+
+    <section class="budget-card">
+      <div class="budget-heading"><div><div class="eyebrow">KONTROL BULANAN</div><h2>Anggaran pengeluaran</h2></div><button class="budget-edit" id="budgetBtn" type="button">Atur</button></div>
+      <div class="budget-numbers"><strong id="budgetSpent">Rp0</strong><span id="budgetLimit">Belum diatur</span></div>
+      <div class="budget-track"><div id="budgetProgress" class="budget-progress"></div></div>
+      <div class="budget-foot"><span id="budgetCaption">Tetapkan batas pengeluaran bulananmu.</span><span id="budgetPercent">—</span></div>
+    </section>
+
+    <section class="section-head">
+      <div><div class="eyebrow">AKTIVITAS TERBARU</div><h2>Transaksi</h2></div>
+      <button class="text-btn" id="allBtn">Lihat semua <span>→</span></button>
+    </section>
+    <section id="transactions" class="transactions">
+      <div class="empty"><div class="empty-icon">＋</div><b>Belum ada transaksi</b><span>Mulai catat uang masuk dan keluar agar keuanganmu lebih teratur.</span></div>
+    </section>
+
+    <button class="fab" id="addBtn"><span>＋</span> Tambah transaksi</button>
+    <button class="transfer-shortcut" id="transferBtn" type="button">⇄ Transfer antar dompet</button>
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" type="button"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+      <button class="nav-item" id="reportBtn" type="button"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg>Laporan</button>
+      <button class="nav-item" id="settingsBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8z"/></svg>Pengaturan</button>
+    </nav>
+  </main>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">CATAT AKTIVITAS</div><h2>Transaksi baru</h2><p>Masukkan detail transaksi kamu.</p></div><button type="button" class="close-btn" id="closeDialog" aria-label="Tutup">×</button></div>
+      <div class="type-switch"><button type="button" class="type-btn selected" data-type="expense">Pengeluaran</button><button type="button" class="type-btn" data-type="income">Pemasukan</button></div>
+      <label for="amount">Nominal transaksi</label>
+      <div class="amount-wrap"><span>Rp</span><input id="amount" type="number" min="1" inputmode="numeric" placeholder="0" required></div>
+      <label for="walletSelect">Simpan ke dompet</label>
+      <div class="select-wrap"><select id="walletSelect" required></select><span class="select-chevron">⌄</span></div>
+      <label for="category">Kategori</label>
+      <div class="select-wrap"><select id="category" required></select><span class="select-chevron">⌄</span></div>
+      <label for="note">Catatan <span class="optional">(opsional)</span></label>
+      <input id="note" type="text" maxlength="60" placeholder="Contoh: makan siang bersama teman">
+      <button class="submit-btn" type="submit">Simpan transaksi <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="walletDialog">
+    <form id="walletForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">KELOLA DOMPET</div><h2>Tambah dompet</h2><p>Pisahkan uang tunai, rekening bank, dan e-wallet.</p></div><button type="button" class="close-btn" id="closeWallet" aria-label="Tutup">×</button></div>
+      <label for="walletName">Nama dompet</label>
+      <input id="walletName" type="text" maxlength="24" placeholder="Contoh: BCA, GoPay, Tunai" required>
+      <label for="walletType">Jenis dompet</label>
+      <div class="select-wrap"><select id="walletType"><option value="cash">Uang tunai</option><option value="bank">Rekening bank</option><option value="ewallet">E-Wallet</option><option value="other">Lainnya</option></select><span class="select-chevron">⌄</span></div>
+      <label for="walletOpening">Saldo awal</label>
+      <div class="amount-wrap"><span>Rp</span><input id="walletOpening" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+      <button class="submit-btn" type="submit">Tambah dompet <span>→</span></button>
+    </form>
+    <div id="walletManageList" class="wallet-manage-list"></div>
+  </dialog>
+  <dialog id="budgetDialog">
+    <form id="budgetForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">RENCANA KEUANGAN</div><h2>Atur anggaran</h2><p>Batas maksimal pengeluaran per bulan.</p></div><button type="button" class="close-btn" id="closeBudget" aria-label="Tutup">×</button></div>
+      <label for="budgetAmount">Anggaran bulanan</label>
+      <div class="amount-wrap"><span>Rp</span><input id="budgetAmount" type="number" min="1" inputmode="numeric" placeholder="Contoh: 2000000" required></div>
+      <button class="submit-btn" type="submit">Simpan anggaran <span>→</span></button>
+      <button class="clear-budget" id="clearBudget" type="button">Hapus anggaran</button>
+    </form>
+  </dialog>
+  <dialog id="transferDialog">
+    <form id="transferForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">PINDAH SALDO</div><h2>Transfer dana</h2><p>Transfer tidak dihitung sebagai pemasukan atau pengeluaran.</p></div><button type="button" class="close-btn" id="closeTransfer" aria-label="Tutup">×</button></div>
+      <label for="transferAmount">Nominal transfer</label><div class="amount-wrap"><span>Rp</span><input id="transferAmount" type="number" min="1" inputmode="numeric" placeholder="0" required></div>
+      <label for="transferFrom">Dari dompet</label><div class="select-wrap"><select id="transferFrom" required></select><span class="select-chevron">⌄</span></div>
+      <label for="transferTo">Ke dompet</label><div class="select-wrap"><select id="transferTo" required></select><span class="select-chevron">⌄</span></div>
+      <label for="transferNote">Catatan <span class="optional">(opsional)</span></label><input id="transferNote" type="text" maxlength="60" placeholder="Contoh: isi saldo e-wallet">
+      <button class="submit-btn" type="submit">Transfer sekarang <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog id="goalDialog">
+    <form id="goalForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">RENCANA MASA DEPAN</div><h2>Target tabungan</h2><p>Tentukan tujuan dan nominal yang ingin dicapai.</p></div><button type="button" class="close-btn" id="closeGoal" aria-label="Tutup">×</button></div>
+      <label for="goalName">Nama target</label><input id="goalName" maxlength="32" placeholder="Contoh: Dana darurat" required>
+      <label for="goalTarget">Nominal target</label><div class="amount-wrap"><span>Rp</span><input id="goalTarget" type="number" min="1" inputmode="numeric" placeholder="5000000" required></div>
+      <label for="goalSaved">Sudah terkumpul</label><div class="amount-wrap"><span>Rp</span><input id="goalSaved" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+      <button class="submit-btn" type="submit">Simpan target <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog id="billDialog">
+    <form id="billForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">PENGINGAT TAGIHAN</div><h2>Tagihan rutin</h2><p>Simpan tagihan bulanan agar tidak terlewat.</p></div><button type="button" class="close-btn" id="closeBill" aria-label="Tutup">×</button></div>
+      <label for="billName">Nama tagihan</label><input id="billName" maxlength="32" placeholder="Contoh: Internet rumah" required>
+      <label for="billAmount">Nominal</label><div class="amount-wrap"><span>Rp</span><input id="billAmount" type="number" min="1" inputmode="numeric" placeholder="250000" required></div>
+      <label for="billDay">Tanggal jatuh tempo setiap bulan</label><input id="billDay" type="number" min="1" max="31" inputmode="numeric" placeholder="25" required>
+      <button class="submit-btn" type="submit">Simpan tagihan <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog id="infoDialog"><div class="info-content"><button class="close-btn" id="closeInfo" aria-label="Tutup">×</button><div id="infoText"></div></div></dialog>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

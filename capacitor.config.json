@@ -1,0 +1,6 @@
+{
+  "appId": "com.duitku.app",
+  "appName": "DuitKu",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
